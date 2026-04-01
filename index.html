@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HowAreu 🫧</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            max-width: 430px;
+            margin: auto;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        /* SCREEN */
+        .screen {
+            display: none;
+            height: 100vh;
+            padding: 16px;
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        .active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* ANIMATION */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CARD */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 14px;
+            margin-bottom: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card b {
+            display: block;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        /* MOOD */
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .mood {
+            font-size: 28px;
+            padding: 4px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid transparent;
+            transform: scale(1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1;
+        }
+
+        .mood:hover {
+            transform: scale(1.15);
+            background: rgba(37, 99, 235, 0.1);
+            animation: moodBounce 0.3s ease-out;
+        }
+
+        .mood.selected {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: 2px solid #2563eb;
+            color: white;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+            transform: scale(1.2);
+            animation: moodSelect 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes moodBounce {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1.15);
+            }
+        }
+
+        @keyframes moodSelect {
+            0% {
+                transform: scale(0.8) rotate(-10deg);
+            }
+
+            50% {
+                transform: scale(1.25);
+            }
+
+            100% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* BUTTON */
+        button {
+            padding: 14px 20px;
+            border-radius: 16px;
+            border: none;
+            background: white;
+            color: #2563eb;
+            font-weight: 600;
+            width: 100%;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            margin-top: 12px;
+            animation: bubblePulse 2s ease-in-out infinite;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        select,
+        textarea,
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(37, 99, 235, 0.2);
+            margin-top: 8px;
+            font-size: 13px;
+            background: rgba(255, 255, 255, 0.7);
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            color: #333;
+        }
+
+        select:hover,
+        textarea:hover,
+        input:hover {
+            border-color: rgba(37, 99, 235, 0.4);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        select:focus,
+        textarea:focus,
+        input:focus {
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            animation: focusRipple 0.4s ease-out;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 20px;
+            padding-right: 40px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+
+        textarea::placeholder {
+            color: rgba(0, 0, 0, 0.5);
+        }
+
+        /* BUBBLE ANIMATIONS */
+        @keyframes bubblePulse {
+
+            0%,
+            100% {
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 8px 35px rgba(255, 255, 255, 0.4);
+            }
+        }
+
+        @keyframes focusRipple {
+            0% {
+                box-shadow: 0 0 0 rgba(37, 99, 235, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 15px rgba(37, 99, 235, 0.3);
+            }
+
+            100% {
+                box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            }
+        }
+
+        /* LANDING */
+        .big {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 8px;
+        }
+
+        #landing p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        #form h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* THANK YOU */
+        .emoji {
+            font-size: 80px;
+            margin-bottom: 16px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        #thanks h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin: 16px 0;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #thanks p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LANDING -->
+    <div id="landing" class="screen active">
+        <div class="big" id="greet"></div>
+        <p>How are you today? 🫧</p>
+    </div>
+
+    <!-- FORM -->
+    <div id="form" class="screen">
+
+        <h2 id="user"></h2>
+
+        <div class="card">
+            <b>Mood kamu</b>
+            <div class="mood-grid">
+                <div class="mood" onclick="selectMood(this,'Amazing')">🤩</div>
+                <div class="mood" onclick="selectMood(this,'Happy')">😊</div>
+                <div class="mood" onclick="selectMood(this,'Neutral')">😐</div>
+                <div class="mood" onclick="selectMood(this,'Sad')">😢</div>
+                <div class="mood" onclick="selectMood(this,'Awful')">😩</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <b>Mau sendiri atau ngobrol?</b>
+            <select id="social" onchange="handleSocial()">
+                <option value="">Pilih...</option>
+                <option value="alone">Mau sendiri</option>
+                <option value="talk">Pengen ngobrol</option>
+            </select>
+        </div>
+
+        <div class="card" id="durationBox" style="display:none;">
+            <b>Mau sendiri sampai kapan?</b>
+            <input id="duration" placeholder="contoh: 1 jam / malam ini / bebas..." />
+        </div>
+
+        <div class="card">
+            <b>Ceritain dikit</b>
+            <textarea id="note" placeholder="Apa yang kamu rasakan hari ini? 🌊"></textarea>
+        </div>
+
+        <button onclick="saveMood()">Kirim 💙</button>
+    </div>
+
+    <!-- THANK YOU -->
+    <div id="thanks" class="screen">
+        <div class="emoji">🫧💙✨</div>
+        <h2>Makasih ya!</h2>
+        <p>Semoga harimu lebih baik 🌈</p>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
